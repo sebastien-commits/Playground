@@ -1,0 +1,11 @@
+
+# local
+.env
+
+# archives
+*.tar.gz
+
+# deps/build
+node_modules
+/dist
+

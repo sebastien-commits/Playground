@@ -1,0 +1,554 @@
+/* RESET */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* FOND GLOBAL */
+body{
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(180deg, #ff9a00 0%, #ffc400 55%, #ffd400 100%);
+  min-height: 100vh;
+}
+
+/* HEADER */
+.topbar{
+  display: flex;
+  gap: 24px;
+  padding: 18px 22px 0;
+  align-items: flex-start;
+}
+
+.top-right{
+  width: 220px;
+  flex: 0 0 220px;
+  padding-top: 10px;
+}
+
+.logo-img{
+  width: 170px;
+  height: auto;
+}
+
+/* Zone droite header */
+.top-left{
+  flex: 1;
+  min-width: 0;
+}
+
+/* BANNIÈRES */
+.banner{
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 12px 16px;
+  margin: 10px 0;
+  box-shadow: 0 8px 18px rgba(0,0,0,.12);
+  overflow: hidden;
+}
+
+.label{
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* =========================
+   MARQUEE (SCORES / TRANSFERTS)
+   ========================= */
+.banner .marquee{
+  overflow: hidden;
+  width: 100%;
+}
+
+.banner .marquee__track{
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  transform: translate3d(0,0,0);
+  backface-visibility: hidden;
+
+  /* valeurs par défaut (JS override) */
+  --marquee-distance: 50%;
+  --marquee-duration: 25s;
+
+  animation: scroll var(--marquee-duration) linear infinite;
+}
+
+/* IMPORTANT : pas de gap ici */
+.banner .marquee__content{
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.banner .item{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-weight: 800;
+}
+
+.banner .dot{
+  display: inline-block;
+  margin: 0 16px;
+  opacity: 0.7;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+/* Logos équipes */
+.team-logo{
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.25));
+}
+
+/* Animation pilotée par --marquee-distance */
+@keyframes scroll{
+  from { transform: translate3d(0,0,0); }
+  to   { transform: translate3d(calc(-1 * var(--marquee-distance)),0,0); }
+}
+
+/* Réduction mouvement */
+@media (prefers-reduced-motion: reduce) {
+  .banner .marquee__track { animation: none; }
+}
+
+/* MENU */
+.menu{
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 18px;
+  margin: 16px 0 10px;
+  padding: 14px 10px;
+}
+
+.menu a{
+  font-weight: 900;
+  font-size: 20px;
+  padding: 10px 18px;
+  border-radius: 999px;
+}
+
+.menu a:hover{
+  background: rgba(255,255,255,.25);
+}
+
+.menu a.active{
+  background: rgba(255,255,255,.45);
+}
+
+/* Loupe */
+.search-btn{
+  border: 0;
+  background: rgba(255,255,255,.30);
+  border-radius: 999px;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+
+/* CONTENU */
+.content{
+  padding: 18px 22px 40px;
+}
+
+/* HOME GRID : 1 grande à gauche + 4 petites à droite */
+.home-grid{
+  width: min(1200px, calc(100% - 60px));
+  margin: 40px auto 60px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 22px;
+}
+
+.small-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.card{
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 16px 28px rgba(0,0,0,.18);
+  background: rgba(255,255,255,.12);
+}
+
+.card img{
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ✅ Fix “tête coupée” sur la grande image */
+.card.big img{
+  object-position: center 15%;
+}
+
+.card.big{ min-height: 520px; }
+.card.small{ min-height: 245px; }
+
+.card-title{
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  color: #fff;
+  font-weight: 800;
+  text-shadow: 0 3px 12px rgba(0,0,0,.55);
+  background: linear-gradient(to top, rgba(0,0,0,.70), rgba(0,0,0,0));
+  padding: 18px 10px 8px;
+  border-radius: 16px;
+}
+
+@media (max-width: 980px){
+  .topbar{ flex-direction: column; }
+  .top-right{ width: auto; flex: none; padding-top: 0; }
+  .home-grid{ grid-template-columns: 1fr; }
+  .small-grid{ grid-template-columns: 1fr; }
+  .card.big{ min-height: 420px; }
+}
+
+/* ===== ACTUS : liste verticale image gauche + titre droite ===== */
+.news-list{
+  width: min(1200px, calc(100% - 60px));
+  margin: 26px auto 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.news-row{
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 18px;
+  align-items: center;
+  background: rgba(255,255,255,.18);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.10);
+}
+
+.news-row img{
+  width: 240px;
+  height: 140px;
+  border-radius: 14px;
+  object-fit: cover;
+}
+
+.news-row .news-title{
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1.15;
+}
+
+@media (max-width: 720px){
+  .news-row{
+    grid-template-columns: 1fr;
+  }
+  .news-row img{
+    width: 100%;
+    height: 180px;
+  }
+}
+
+/* Pages simples (cards jaunes) */
+.block{
+  width: min(1200px, calc(100% - 60px));
+  margin: 26px auto 60px;
+  background: rgba(255,255,255,.20);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.10);
+}
+
+.block h2{
+  margin: 0 0 12px;
+}
+
+/* =========================
+   ARTICLE
+   ========================= */
+.article {
+  max-width: 900px;
+  margin: 40px auto 80px;
+  padding: 0 20px;
+}
+
+.article-header { margin-bottom: 10px; }
+
+.article-header h1 {
+  font-size: 32px;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+.article-meta {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 14px;
+}
+
+.article-hero { margin-bottom: 30px; }
+
+.article-hero img {
+  display: block;
+  max-width: 260px;
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.22);
+}
+
+.article-body { font-size: 18px; line-height: 1.7; }
+
+.article-body p {
+  margin-bottom: 20px;
+  max-width: 720px;
+}
+
+.article-body h2 {
+  margin: 40px 0 16px;
+  font-size: 24px;
+}
+
+/* =========================
+   ÉQUIPES (2 conférences + logos + liens)
+   ========================= */
+.teams-page .page-title{
+  margin: 0 0 18px;
+  font-size: 42px;
+  font-weight: 900;
+}
+
+.conferences{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 12px;
+}
+
+.conf{
+  background: rgba(255,255,255,.12);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.10);
+}
+
+.conf-title{
+  margin: 0 0 12px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.team-list{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.team-link{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-weight: 800;
+  background: rgba(255,255,255,.10);
+  transition: transform .08s ease, background .12s ease;
+}
+
+.team-link:hover{
+  background: rgba(255,255,255,.22);
+  transform: translateY(-1px);
+}
+
+.team-logo--list{
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+@media (max-width: 900px){
+  .conferences{
+    grid-template-columns: 1fr;
+  }
+  .teams-page .page-title{
+    font-size: 34px;
+  }
+}
+
+/* =========================
+   CLASSEMENT (même look que ÉQUIPES)
+   ========================= */
+.team-link--standings{
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+.rank{
+  width: 26px;
+  text-align: right;
+  font-weight: 900;
+  opacity: .95;
+  flex: 0 0 26px;
+}
+
+.team-name{
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.record{
+  margin-left: auto;
+  font-weight: 900;
+  opacity: .9;
+  white-space: nowrap;
+}
+
+/* =========================
+   CALENDRIER (1 seul cadre + scroll interne)
+   ========================= */
+.calendar{
+  width: min(1200px, calc(100% - 60px));
+  margin: 26px auto 60px;
+}
+
+.calendar h1{
+  margin: 0 0 18px;
+  font-size: 44px;
+  letter-spacing: -0.5px;
+}
+
+.calendar-frame{
+  background: rgba(255,255,255,.18);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 12px 26px rgba(0,0,0,.10);
+}
+
+/* zone scrollable */
+.calendar-scroll{
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 10px;
+  padding-left: 12px;
+}
+
+/* scrollbar à GAUCHE (hack CSS) */
+.calendar-scroll{ direction: rtl; }
+.calendar-scroll > *{ direction: ltr; }
+
+/* style des jours */
+.day-row{
+  background: rgba(255,255,255,.20);
+  border-radius: 16px;
+  padding: 14px;
+  box-shadow: 0 10px 22px rgba(0,0,0,.08);
+  margin-bottom: 14px;
+}
+
+.day-head{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.day-date{
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.day-count{
+  font-size: 13px;
+  opacity: .75;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.games{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game{
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.18);
+}
+
+.game:hover{ background: rgba(255,255,255,.26); }
+
+.teams{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.team{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font-weight: 900;
+}
+
+.team span{
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vs{
+  font-weight: 900;
+  opacity: .75;
+}
+
+.team-logo-lg{
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.25));
+}
+
+.game-time{
+  font-weight: 900;
+  font-size: 13px;
+  opacity: .85;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px){
+  .calendar h1{ font-size: 36px; }
+  .calendar-scroll{ max-height: 72vh; }
+}
